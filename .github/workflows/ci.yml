@@ -458,7 +458,7 @@ jobs:
           runtime: node@26
           cache: true
       - name: Turborepo cache (GitHub Actions cache service)
-        uses: rharkor/caching-for-turbo@760158c05c47e7a764f78e9a22ca3b5a6ed8c52e # v2.5.2
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
       - name: Lint the workspace and check unused dependencies
         run: pnpm lint
       # The full app check usually runs these guards: kept for a change to
@@ -508,7 +508,7 @@ jobs:
           runtime: node@26
           cache: true
       - name: Turborepo cache (GitHub Actions cache service)
-        uses: rharkor/caching-for-turbo@760158c05c47e7a764f78e9a22ca3b5a6ed8c52e # v2.5.2
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
       # Oxlint in every package, the translation parity check, then knip:
       # unused files, exports and dependencies (knip.jsonc).
       - run: pnpm turbo run lint ${{ needs.changes.outputs.affected == 'true' && '--filter=...[origin/main]' || '' }} && pnpm i18n:check && pnpm knip
@@ -619,7 +619,7 @@ jobs:
           runtime: node@26
           cache: true
       - name: Turborepo cache (GitHub Actions cache service)
-        uses: rharkor/caching-for-turbo@760158c05c47e7a764f78e9a22ca3b5a6ed8c52e # v2.5.2
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
       - name: Coverage and its thresholds
         run: pnpm turbo run test:cov --filter=@nestjs-monorepo-template/web
 
@@ -663,7 +663,7 @@ jobs:
           runtime: node@26
           cache: true
       - name: Turborepo cache (GitHub Actions cache service)
-        uses: rharkor/caching-for-turbo@760158c05c47e7a764f78e9a22ca3b5a6ed8c52e # v2.5.2
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
       # With coverage and a blob report: the CI gate job merges the shards' and
       # the unit run's blobs and enforces the API's threshold there.
       - run: pnpm test:e2e --shard=${{ matrix.shard }}/2 --coverage --reporter=default --reporter=blob
@@ -729,7 +729,7 @@ jobs:
           runtime: node@26
           cache: true
       - name: Turborepo cache (GitHub Actions cache service)
-        uses: rharkor/caching-for-turbo@760158c05c47e7a764f78e9a22ca3b5a6ed8c52e # v2.5.2
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
       # The runner's own Google Chrome (E2E_BROWSER_CHANNEL, below), not
       # Playwright's Chromium: no download and no apt, whose mirror took 6-8
       # minutes in 3 of 97 runs (docs/ci-runtime.md). Its version is the
@@ -802,7 +802,7 @@ jobs:
           runtime: node@26
           cache: true
       - name: Turborepo cache (GitHub Actions cache service)
-        uses: rharkor/caching-for-turbo@760158c05c47e7a764f78e9a22ca3b5a6ed8c52e # v2.5.2
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
       - name: The generator's tests
         run: node --test 'tools/feature/*.test.mjs'
       - name: The setup wizard's tests (tools/setup, `pnpm run setup`)
@@ -887,7 +887,7 @@ jobs:
           runtime: node@26
           cache: true
       - name: Turborepo cache (GitHub Actions cache service)
-        uses: rharkor/caching-for-turbo@760158c05c47e7a764f78e9a22ca3b5a6ed8c52e # v2.5.2
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
       - name: Remove the example feature
         run: pnpm feature:remove notes
       - name: 'Its table dropped (a generated migration: drizzle-kit asks nothing)'
@@ -933,7 +933,7 @@ jobs:
           runtime: node@26
           cache: true
       - name: Turborepo cache (GitHub Actions cache service)
-        uses: rharkor/caching-for-turbo@760158c05c47e7a764f78e9a22ca3b5a6ed8c52e # v2.5.2
+        uses: rharkor/caching-for-turbo@74fd4fd6e8e7771af315fea79708a924fa9107f5 # v2.5.4
       - name: Remove the capability
         run: pnpm capability:remove "$CAPABILITY"
       - name: 'Its tables dropped (a generated migration: drizzle-kit asks nothing)'
