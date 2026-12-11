@@ -1062,7 +1062,7 @@ jobs:
         run: loadtest/run.sh up
       # `docker compose up --build` invokes Buildx directly, so expose the
       # GitHub cache runtime URL and token for the `type=gha` build cache.
-      - uses: crazy-max/ghaction-github-runtime@04d248b84655b509d8c44dc1d6f990c879747487 # v4.0.0
+      - uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5 # v4.1.0
         if: needs.changes.outputs.api == 'true' || needs.changes.outputs.stack == 'true'
       - name: Every container runs, healthy and never restarted
         if: needs.changes.outputs.api == 'true' || needs.changes.outputs.stack == 'true'
